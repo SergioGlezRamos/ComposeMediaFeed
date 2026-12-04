@@ -20,4 +20,8 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 rootProject.name = "ComposeMediaFeed"
 
 include(":app")
+include(":core:data")
+include(":core:database")
 include(":core:designsystem")
+include(":core:model")
+include(":core:testing")
