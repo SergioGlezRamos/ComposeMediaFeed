@@ -1,6 +1,8 @@
 package com.composemediafeed.ui
 
-import androidx.compose.foundation.layout.Box
+import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -8,26 +10,33 @@ import androidx.compose.material.icons.outlined.Construction
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.ui.res.stringResource
+import androidx.core.view.WindowCompat
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.composemediafeed.R
 import com.composemediafeed.core.designsystem.component.MessageState
 import com.composemediafeed.core.designsystem.theme.CmfTheme
+import com.composemediafeed.core.navigation.CreatorKey
+import com.composemediafeed.core.navigation.FriendsKey
 import com.composemediafeed.core.navigation.HomeKey
+import com.composemediafeed.core.navigation.Navigator
 import com.composemediafeed.core.navigation.rememberNavigationHost
+import com.composemediafeed.feature.feed.FeedScreen
 
 @Composable
 fun CmfAppContent(darkTheme: Boolean) {
     val host = rememberNavigationHost(TabKeys)
     val navigator = host.navigator
-    val immersive = navigator.current == HomeKey
+    // Las pantallas de vídeo son siempre oscuras, sea cual sea el tema elegido.
+    val dark = darkTheme || navigator.current.isImmersive
 
-    CmfTheme(darkTheme = darkTheme || immersive) {
+    SystemBarIcons(dark)
+    CmfTheme(darkTheme = dark) {
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
             contentWindowInsets = WindowInsets(0),
@@ -36,7 +45,7 @@ fun CmfAppContent(darkTheme: Boolean) {
             },
         ) { padding ->
             NavDisplay(
-                entries = host.entries { key -> placeholder(key) },
+                entries = host.entries(appEntries(navigator)),
                 onBack = { navigator.back() },
                 modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding),
             )
@@ -44,12 +53,33 @@ fun CmfAppContent(darkTheme: Boolean) {
     }
 }
 
-private fun placeholder(key: NavKey) = NavEntry(key) {
-    Box(Modifier.fillMaxSize()) {
-        MessageState(
-            icon = Icons.Outlined.Construction,
-            title = stringResource(R.string.placeholder_title),
-            body = stringResource(R.string.placeholder_body),
+private val NavKey.isImmersive: Boolean get() = this is HomeKey
+
+private fun appEntries(navigator: Navigator): (NavKey) -> NavEntry<NavKey> = entryProvider(fallback = ::placeholder) {
+    entry<HomeKey> {
+        FeedScreen(
+            onOpenCreator = { navigator.navigate(CreatorKey(it)) },
+            onFindCreators = { navigator.navigate(FriendsKey) },
+            onOpenComments = {},
         )
+    }
+}
+
+private fun placeholder(key: NavKey) = NavEntry(key) {
+    MessageState(
+        icon = Icons.Outlined.Construction,
+        title = stringResource(R.string.placeholder_title),
+        body = stringResource(R.string.placeholder_body),
+    )
+}
+
+@Composable
+private fun SystemBarIcons(dark: Boolean) {
+    val window = LocalActivity.current?.window ?: return
+    LaunchedEffect(window, dark) {
+        WindowCompat.getInsetsController(window, window.decorView).run {
+            isAppearanceLightStatusBars = !dark
+            isAppearanceLightNavigationBars = !dark
+        }
     }
 }
