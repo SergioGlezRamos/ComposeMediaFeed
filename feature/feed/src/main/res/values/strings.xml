@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feed_following">Siguiendo</string>
+    <string name="feed_for_you">Para ti</string>
+    <string name="feed_following_empty_title">Aún no sigues a nadie</string>
+    <string name="feed_following_empty_body">Los vídeos de los creadores que sigas aparecerán aquí.</string>
+    <string name="feed_find_creators">Buscar creadores</string>
+    <string name="feed_empty_title">No hay vídeos</string>
+    <string name="feed_empty_body">Graba el primero desde el botón Crear.</string>
+</resources>

@@ -1,0 +1,38 @@
+plugins {
+    alias(libs.plugins.composemediafeed.android.application)
+    alias(libs.plugins.composemediafeed.android.compose)
+    alias(libs.plugins.composemediafeed.hilt)
+}
+
+android {
+    namespace = "com.composemediafeed"
+
+    defaultConfig {
+        applicationId = "com.composemediafeed"
+        versionCode = 1
+        versionName = "0.1.0"
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+}
+
+dependencies {
+    implementation(projects.core.data)
+    implementation(projects.core.designsystem)
+    implementation(projects.core.model)
+    implementation(projects.core.navigation)
+    implementation(projects.feature.feed)
+
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.androidx.compose.material.icons.extended)
+}

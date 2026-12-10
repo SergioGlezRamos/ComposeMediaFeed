@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ComposeMediaFeed</string>
+    <string name="tab_home">Inicio</string>
+    <string name="tab_friends">Amigos</string>
+    <string name="tab_create">Crear</string>
+    <string name="tab_inbox">Bandeja</string>
+    <string name="tab_profile">Perfil</string>
+    <string name="placeholder_title">Pantalla en construcción</string>
+    <string name="placeholder_body">Llegará en una próxima versión.</string>
+</resources>
