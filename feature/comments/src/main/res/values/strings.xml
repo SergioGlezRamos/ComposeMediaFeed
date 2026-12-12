@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="comments_title">
+        <item quantity="one">%1$d comentario</item>
+        <item quantity="many">%1$d comentarios</item>
+        <item quantity="other">%1$d comentarios</item>
+    </plurals>
+    <string name="comments_empty_title">Todavía no hay comentarios</string>
+    <string name="comments_empty_body">Escribe el primero.</string>
+    <string name="comments_placeholder">Añade un comentario</string>
+    <string name="comments_send">Enviar comentario</string>
+    <string name="comments_like">Me gusta el comentario</string>
+    <string name="comments_delete">Borrar comentario</string>
+</resources>
