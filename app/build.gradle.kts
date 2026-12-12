@@ -10,7 +10,7 @@ android {
     defaultConfig {
         applicationId = "com.composemediafeed"
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0-dev"
     }
 
     buildTypes {
@@ -27,6 +27,7 @@ dependencies {
     implementation(projects.core.designsystem)
     implementation(projects.core.model)
     implementation(projects.core.navigation)
+    implementation(projects.feature.comments)
     implementation(projects.feature.feed)
 
     implementation(libs.androidx.core.ktx)
