@@ -18,10 +18,12 @@ class FeedViewModelTest {
 
     private val followed = testVideo("a", testCreator("ana", followed = true))
     private val other = testVideo("b", testCreator("bea"))
-    private val viewModel = FeedViewModel(
-        FakeVideoRepository(listOf(followed, other)),
-        FakeSettingsRepository(Settings(autoplay = false, startMuted = true)),
-    )
+    private val viewModel by lazy {
+        FeedViewModel(
+            FakeVideoRepository(listOf(followed, other)),
+            FakeSettingsRepository(Settings(autoplay = false, startMuted = true)),
+        )
+    }
 
     @Test
     fun `separa los dos feeds y aplica los ajustes`() = runTest {
