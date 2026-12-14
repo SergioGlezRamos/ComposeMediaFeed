@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="creator_follow">Seguir</string>
+    <string name="creator_unfollow">Dejar de seguir</string>
+    <string name="creator_back">Volver</string>
+    <string name="creator_not_found_title">Este perfil no existe</string>
+    <string name="creator_not_found_body">Puede que se haya eliminado.</string>
+</resources>

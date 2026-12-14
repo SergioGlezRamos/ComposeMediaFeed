@@ -25,8 +25,11 @@ import com.composemediafeed.core.navigation.CreatorKey
 import com.composemediafeed.core.navigation.FriendsKey
 import com.composemediafeed.core.navigation.HomeKey
 import com.composemediafeed.core.navigation.Navigator
+import com.composemediafeed.core.navigation.VideoListKey
 import com.composemediafeed.core.navigation.rememberNavigationHost
 import com.composemediafeed.feature.comments.WithCommentsSheet
+import com.composemediafeed.feature.creator.CreatorScreen
+import com.composemediafeed.feature.creator.VideoListScreen
 import com.composemediafeed.feature.feed.FeedScreen
 
 @Composable
@@ -54,7 +57,7 @@ fun CmfAppContent(darkTheme: Boolean) {
     }
 }
 
-private val NavKey.isImmersive: Boolean get() = this is HomeKey
+private val NavKey.isImmersive: Boolean get() = this is HomeKey || this is VideoListKey
 
 private fun appEntries(navigator: Navigator): (NavKey) -> NavEntry<NavKey> = entryProvider(fallback = ::placeholder) {
     entry<HomeKey> {
@@ -62,6 +65,23 @@ private fun appEntries(navigator: Navigator): (NavKey) -> NavEntry<NavKey> = ent
             FeedScreen(
                 onOpenCreator = { navigator.navigate(CreatorKey(it)) },
                 onFindCreators = { navigator.navigate(FriendsKey) },
+                onOpenComments = { openComments(it.id) },
+            )
+        }
+    }
+    entry<CreatorKey> { key ->
+        CreatorScreen(
+            creatorId = key.creatorId,
+            onBack = { navigator.back() },
+            onOpenVideo = { navigator.navigate(VideoListKey(VideoListKey.Source.CREATOR, it.id, key.creatorId)) },
+        )
+    }
+    entry<VideoListKey> { key ->
+        WithCommentsSheet { openComments ->
+            VideoListScreen(
+                key = key,
+                onBack = { navigator.back() },
+                onOpenCreator = { navigator.navigate(CreatorKey(it)) },
                 onOpenComments = { openComments(it.id) },
             )
         }

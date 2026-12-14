@@ -28,6 +28,7 @@ dependencies {
     implementation(projects.core.model)
     implementation(projects.core.navigation)
     implementation(projects.feature.comments)
+    implementation(projects.feature.creator)
     implementation(projects.feature.feed)
 
     implementation(libs.androidx.core.ktx)
