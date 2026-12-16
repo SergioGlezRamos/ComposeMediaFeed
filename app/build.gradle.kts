@@ -27,6 +27,7 @@ dependencies {
     implementation(projects.core.designsystem)
     implementation(projects.core.model)
     implementation(projects.core.navigation)
+    implementation(projects.feature.auth)
     implementation(projects.feature.comments)
     implementation(projects.feature.creator)
     implementation(projects.feature.feed)
