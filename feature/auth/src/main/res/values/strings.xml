@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_prompt_title">Aún no has iniciado sesión</string>
+    <string name="auth_prompt_body">Entra para tener tu perfil y publicar tus vídeos.</string>
+    <string name="auth_sign_in">Iniciar sesión</string>
+    <string name="auth_email">Correo electrónico</string>
+    <string name="auth_email_error">Escribe un correo válido, como ana@correo.es.</string>
+    <string name="auth_password">Contraseña</string>
+    <string name="auth_password_hint">Al menos %1$d caracteres, con letras y números.</string>
+    <string name="auth_show_password">Mostrar contraseña</string>
+    <string name="auth_hide_password">Ocultar contraseña</string>
+    <string name="auth_phone">Teléfono</string>
+    <string name="auth_phone_error">Escribe entre 9 y 15 cifras, con prefijo si hace falta.</string>
+    <string name="auth_continue">Continuar</string>
+    <string name="auth_demo_notice">Esta app es una demostración sin servidor. La contraseña no se envía ni se guarda.</string>
+</resources>
