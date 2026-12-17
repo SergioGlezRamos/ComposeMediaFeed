@@ -19,7 +19,7 @@ interface VideoRepository {
     suspend fun setSaved(videoId: String, saved: Boolean)
 
     /** Añade al perfil propio un vídeo que ya está guardado en el dispositivo. */
-    suspend fun publish(mediaUri: String, caption: String)
+    suspend fun publish(mediaUri: String, posterUri: String?, caption: String)
 }
 
 interface CreatorRepository {

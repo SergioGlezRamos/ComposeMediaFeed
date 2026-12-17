@@ -70,13 +70,13 @@ class LocalRepositoriesTest {
 
     @Test
     fun publishedVideoAppearsInOwnProfile() = runTest {
-        videos.publish("file:///clip.mp4", "  Prueba ")
+        videos.publish("file:///clip.mp4", null, "  Prueba ")
         assertEquals("Prueba", videos.byCreator(CURRENT_USER_ID).first().single().caption)
     }
 
     @Test
     fun signingInRenamesOwnProfileAndKeepsVideos() = runTest {
-        videos.publish("file:///clip.mp4", "Mío")
+        videos.publish("file:///clip.mp4", null, "Mío")
         sessions.signIn(Session("Ada", "@ada"))
         comments.add("waves", "Hola")
         assertEquals("Ada", creators.creator(CURRENT_USER_ID).first()?.displayName)

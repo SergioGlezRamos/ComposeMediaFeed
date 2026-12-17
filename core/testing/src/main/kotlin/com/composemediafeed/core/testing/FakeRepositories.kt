@@ -31,8 +31,8 @@ class FakeVideoRepository(initial: List<Video> = emptyList()) : VideoRepository 
     override suspend fun setLiked(videoId: String, liked: Boolean) = change(videoId) { it.copy(isLiked = liked) }
     override suspend fun setSaved(videoId: String, saved: Boolean) = change(videoId) { it.copy(isSaved = saved) }
 
-    override suspend fun publish(mediaUri: String, caption: String) = videos.update {
-        it + testVideo("published-${it.size}", testCreator(CURRENT_USER_ID)).copy(mediaUri = mediaUri, caption = caption)
+    override suspend fun publish(mediaUri: String, posterUri: String?, caption: String) = videos.update {
+        it + testVideo("published-${it.size}", testCreator(CURRENT_USER_ID)).copy(mediaUri = mediaUri, posterUri = posterUri, caption = caption)
     }
 
     private fun filtered(predicate: (Video) -> Boolean) = videos.map { it.filter(predicate) }
