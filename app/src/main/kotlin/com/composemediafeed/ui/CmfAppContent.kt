@@ -21,6 +21,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.composemediafeed.R
 import com.composemediafeed.core.designsystem.component.MessageState
 import com.composemediafeed.core.designsystem.theme.CmfTheme
+import com.composemediafeed.core.navigation.CameraKey
 import com.composemediafeed.core.navigation.CreatorKey
 import com.composemediafeed.core.navigation.FriendsKey
 import com.composemediafeed.core.navigation.HomeKey
@@ -31,6 +32,7 @@ import com.composemediafeed.core.navigation.VideoListKey
 import com.composemediafeed.core.navigation.rememberNavigationHost
 import com.composemediafeed.feature.auth.SignInPrompt
 import com.composemediafeed.feature.auth.SignInScreen
+import com.composemediafeed.feature.camera.CameraScreen
 import com.composemediafeed.feature.comments.WithCommentsSheet
 import com.composemediafeed.feature.creator.CreatorScreen
 import com.composemediafeed.feature.creator.VideoListScreen
@@ -61,7 +63,7 @@ fun CmfAppContent(darkTheme: Boolean) {
     }
 }
 
-private val NavKey.isImmersive: Boolean get() = this is HomeKey || this is VideoListKey
+private val NavKey.isImmersive: Boolean get() = this is HomeKey || this is VideoListKey || this is CameraKey
 
 private fun appEntries(navigator: Navigator): (NavKey) -> NavEntry<NavKey> = entryProvider(fallback = ::placeholder) {
     entry<HomeKey> {
@@ -78,6 +80,16 @@ private fun appEntries(navigator: Navigator): (NavKey) -> NavEntry<NavKey> = ent
             creatorId = key.creatorId,
             onBack = { navigator.back() },
             onOpenVideo = { navigator.navigate(VideoListKey(VideoListKey.Source.CREATOR, it.id, key.creatorId)) },
+        )
+    }
+    entry<CameraKey> {
+        CameraScreen(
+            onClose = { navigator.back() },
+            onPublished = {
+                navigator.back()
+                navigator.navigate(ProfileKey)
+            },
+            onSignIn = { navigator.navigate(SignInKey) },
         )
     }
     entry<ProfileKey> { SignInPrompt(onSignIn = { navigator.navigate(SignInKey) }) }
