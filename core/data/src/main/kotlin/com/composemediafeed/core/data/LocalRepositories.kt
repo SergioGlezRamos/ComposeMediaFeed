@@ -32,7 +32,7 @@ internal class LocalVideoRepository @Inject constructor(
     override suspend fun setLiked(videoId: String, liked: Boolean) = dao.setLiked(videoId, liked)
     override suspend fun setSaved(videoId: String, saved: Boolean) = dao.setSaved(videoId, saved)
 
-    override suspend fun publish(mediaUri: String, caption: String) {
+    override suspend fun publish(mediaUri: String, posterUri: String?, caption: String) {
         seeder.ensureSeeded()
         dao.insertAll(
             listOf(
@@ -42,7 +42,7 @@ internal class LocalVideoRepository @Inject constructor(
                     caption = caption.trim(),
                     soundTitle = "Sonido original",
                     mediaUri = mediaUri,
-                    posterUri = null,
+                    posterUri = posterUri,
                     baseLikes = 0,
                     baseSaves = 0,
                     commentCount = 0,

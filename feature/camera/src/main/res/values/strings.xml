@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="camera_permission_title">Permite usar la cámara</string>
+    <string name="camera_permission_body">Hace falta para grabar. El micrófono es opcional: sin él, el vídeo se graba sin sonido.</string>
+    <string name="camera_permission_denied">El permiso está denegado. Puedes activarlo en los ajustes de la app.</string>
+    <string name="camera_allow">Permitir</string>
+    <string name="camera_open_settings">Abrir ajustes</string>
+    <string name="camera_unavailable_title">No se puede abrir la cámara</string>
+    <string name="camera_unavailable_body">Este dispositivo no tiene una cámara compatible.</string>
+    <string name="camera_close">Cerrar cámara</string>
+    <string name="camera_switch">Cambiar de cámara</string>
+    <string name="camera_record">Grabar</string>
+    <string name="camera_stop">Detener grabación</string>
+    <string name="camera_caption">Descripción</string>
+    <string name="camera_discard">Descartar</string>
+    <string name="camera_publish">Publicar</string>
+</resources>
