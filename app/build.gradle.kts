@@ -32,6 +32,8 @@ dependencies {
     implementation(projects.feature.comments)
     implementation(projects.feature.creator)
     implementation(projects.feature.feed)
+    implementation(projects.feature.friends)
+    implementation(projects.feature.inbox)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
