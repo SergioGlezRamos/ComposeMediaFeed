@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="friends_title">Amigos</string>
+    <string name="friends_search">Buscar por nombre o usuario</string>
+    <string name="friends_clear_search">Borrar búsqueda</string>
+    <string name="friends_follow">Seguir</string>
+    <string name="friends_following">Siguiendo</string>
+    <string name="friends_followers">%1$s · %2$s seguidores</string>
+    <string name="friends_empty_title">Sin resultados</string>
+    <string name="friends_empty_body">Prueba con otro nombre o usuario.</string>
+</resources>

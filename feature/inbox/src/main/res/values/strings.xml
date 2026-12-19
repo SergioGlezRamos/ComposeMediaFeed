@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inbox_title">Bandeja</string>
+    <string name="inbox_like">A %1$s le gusta tu vídeo.</string>
+    <string name="inbox_comment">%1$s ha comentado tu vídeo.</string>
+    <string name="inbox_follow">%1$s ha empezado a seguirte.</string>
+    <string name="inbox_follow_back">Seguir también</string>
+    <string name="inbox_empty_title">No hay avisos</string>
+    <string name="inbox_empty_body">Aquí verás quién te sigue y comenta tus vídeos.</string>
+</resources>
