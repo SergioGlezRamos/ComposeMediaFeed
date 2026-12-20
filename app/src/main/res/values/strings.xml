@@ -6,6 +6,4 @@
     <string name="tab_create">Crear</string>
     <string name="tab_inbox">Bandeja</string>
     <string name="tab_profile">Perfil</string>
-    <string name="placeholder_title">Pantalla en construcción</string>
-    <string name="placeholder_body">Llegará en una próxima versión.</string>
 </resources>
