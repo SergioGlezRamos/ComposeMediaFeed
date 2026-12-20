@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Como el sistema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_playback">Reproducción</string>
+    <string name="settings_autoplay">Reproducir automáticamente</string>
+    <string name="settings_muted">Empezar sin sonido</string>
+    <string name="settings_account">Cuenta</string>
+    <string name="settings_sign_out">Cerrar sesión</string>
+    <string name="settings_sign_out_title">¿Cerrar sesión?</string>
+    <string name="settings_sign_out_body">Tus vídeos se quedan en este dispositivo y volverán a aparecer cuando entres de nuevo.</string>
+    <string name="settings_cancel">Cancelar</string>
+    <string name="settings_version">Versión %1$s</string>
+</resources>
