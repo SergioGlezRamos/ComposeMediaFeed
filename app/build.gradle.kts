@@ -13,6 +13,10 @@ android {
         versionName = "1.0.0-dev"
     }
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -34,6 +38,8 @@ dependencies {
     implementation(projects.feature.feed)
     implementation(projects.feature.friends)
     implementation(projects.feature.inbox)
+    implementation(projects.feature.profile)
+    implementation(projects.feature.settings)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
