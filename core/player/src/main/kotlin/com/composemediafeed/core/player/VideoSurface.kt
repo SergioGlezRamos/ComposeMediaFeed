@@ -15,7 +15,6 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.compose.PlayerSurface
 import androidx.media3.ui.compose.SURFACE_TYPE_TEXTURE_VIEW
 import androidx.media3.ui.compose.modifiers.resizeWithContentScale
-import androidx.media3.ui.compose.state.rememberPresentationState
 import coil3.compose.AsyncImage
 
 /** Vídeo recortado a pantalla completa. Muestra el póster hasta que llega el primer fotograma. */
@@ -23,15 +22,15 @@ import coil3.compose.AsyncImage
 @Composable
 internal fun VideoSurface(player: Player?, posterUri: String?, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxSize().clipToBounds().background(Color.Black), contentAlignment = Alignment.Center) {
-        val presentation = player?.let { rememberPresentationState(it) }
-        if (player != null && presentation != null) {
+        val frame = player?.let { rememberVideoFrameState(it) }
+        if (player != null && frame != null) {
             PlayerSurface(
                 player = player,
                 surfaceType = SURFACE_TYPE_TEXTURE_VIEW,
-                modifier = Modifier.resizeWithContentScale(ContentScale.Crop, presentation.videoSizeDp),
+                modifier = Modifier.resizeWithContentScale(ContentScale.Crop, frame.size),
             )
         }
-        if (presentation == null || presentation.coverSurface) {
+        if (frame?.hasFrame != true) {
             Box(Modifier.fillMaxSize().background(Color.Black))
             AsyncImage(posterUri, contentDescription = null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         }
