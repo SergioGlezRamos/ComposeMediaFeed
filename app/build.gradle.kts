@@ -13,6 +13,12 @@ android {
         versionName = "1.0.0-dev"
     }
 
+    lint {
+        checkDependencies = true
+        warningsAsErrors = false
+        abortOnError = true
+    }
+
     buildFeatures {
         buildConfig = true
     }
@@ -27,6 +33,12 @@ android {
 }
 
 dependencies {
+    constraints {
+        // Espresso necesita versiones más nuevas que las que arrastra la app, y ambas deben coincidir.
+        implementation(libs.androidx.concurrent.futures)
+        implementation(libs.errorprone.annotations)
+    }
+
     implementation(projects.core.data)
     implementation(projects.core.designsystem)
     implementation(projects.core.model)
@@ -47,4 +59,9 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.androidx.compose.material.icons.extended)
+
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4.accessibility)
+    androidTestImplementation(libs.androidx.test.junit)
+    androidTestImplementation(libs.androidx.test.runner)
 }
