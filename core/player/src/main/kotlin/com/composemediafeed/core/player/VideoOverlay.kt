@@ -14,9 +14,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
@@ -55,6 +57,7 @@ internal fun VideoOverlay(video: Video, actions: VideoActions, modifier: Modifie
         modifier = modifier
             .fillMaxWidth()
             .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.7f))))
+            .navigationBarsPadding()
             .padding(start = 16.dp, end = 8.dp, top = 56.dp, bottom = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.Bottom,
@@ -67,12 +70,15 @@ internal fun VideoOverlay(video: Video, actions: VideoActions, modifier: Modifie
 @Composable
 private fun VideoInfo(video: Video, actions: VideoActions, modifier: Modifier = Modifier) {
     var expanded by rememberSaveable(video.id) { mutableStateOf(false) }
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(modifier) {
         Text(
             video.creator.handle,
             style = MaterialTheme.typography.titleMedium,
             color = Color.White,
-            modifier = Modifier.clickable { actions.onOpenCreator(video.creator.id) },
+            modifier = Modifier
+                .clickable { actions.onOpenCreator(video.creator.id) }
+                .heightIn(min = 48.dp)
+                .wrapContentHeight(),
         )
         if (video.caption.isNotEmpty()) {
             Text(
@@ -81,7 +87,11 @@ private fun VideoInfo(video: Video, actions: VideoActions, modifier: Modifier = 
                 color = Color.White,
                 maxLines = if (expanded) Int.MAX_VALUE else 2,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.animateContentSize().clickable { expanded = !expanded },
+                modifier = Modifier
+                    .animateContentSize()
+                    .clickable { expanded = !expanded }
+                    .heightIn(min = 48.dp)
+                    .wrapContentHeight(),
             )
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {

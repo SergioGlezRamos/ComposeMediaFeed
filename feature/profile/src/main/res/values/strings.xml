@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_title">Perfil</string>
+    <string name="profile_settings">Ajustes</string>
+    <string name="profile_published">Vídeos</string>
+    <string name="profile_saved">Guardados</string>
+    <string name="profile_liked">Me gusta</string>
+    <string name="profile_published_empty">Pulsa Crear para grabar tu primer vídeo.</string>
+    <string name="profile_saved_empty">Los vídeos que guardes aparecerán aquí.</string>
+    <string name="profile_liked_empty">Los vídeos que te gusten aparecerán aquí.</string>
+</resources>
