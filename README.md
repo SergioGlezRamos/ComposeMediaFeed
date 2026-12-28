@@ -1,44 +1,44 @@
 # ComposeMediaFeed
 
-App Android de vídeos cortos hecha con Jetpack Compose. Funciona entera en el dispositivo: no hay servidor, y los likes, comentarios, guardados y vídeos grabados se conservan en local.
+A short-video Android app built with Jetpack Compose. It runs entirely on the device: there is no server, and likes, comments, saved videos and recorded clips are stored locally.
 
-![Feed, perfil de creador, comentarios y publicación de un vídeo](docs/capturas.jpg)
+![Feed, creator profile, comments and publishing a video](docs/capturas.jpg)
 
-## Qué incluye
+## Features
 
-- Feed vertical «Para ti» y «Siguiendo», con precarga de los vídeos vecinos, doble toque para dar me gusta y pausa.
-- Comentarios, perfiles de creador, buscador y seguimiento.
-- Grabación de clips de hasta un minuto con CameraX y publicación en el perfil propio.
-- Perfil con vídeos publicados, guardados y marcados con me gusta.
-- Tema claro, oscuro o del sistema, y ajustes de reproducción.
+- Vertical "For you" and "Following" feeds, with preloading of neighbouring videos, double tap to like, and pause.
+- Comments, creator profiles, search and following.
+- Recording of clips up to one minute long with CameraX, published to your own profile.
+- Profile with published, saved and liked videos.
+- Light, dark or system theme, and playback settings.
 
-El inicio de sesión es simulado: valida los datos y crea un perfil local, sin enviar ni guardar la contraseña. Los avisos de la bandeja, los creadores y los comentarios iniciales son de demostración.
+Sign-in is simulated: it validates the input and creates a local profile, without sending or storing the password. Inbox notifications, creators and initial comments are demo content. The app's interface is in Spanish.
 
-## Tecnología
+## Tech stack
 
-Kotlin 2.5 · Compose y Material 3 · Navigation 3 · Media3 · CameraX · Room 3 · DataStore · Hilt · Coil 3 · Coroutines y Flow · Gradle con catálogo de versiones y convention plugins.
+Kotlin 2.5 · Compose and Material 3 · Navigation 3 · Media3 · CameraX · Room 3 · DataStore · Hilt · Coil 3 · Coroutines and Flow · Gradle with a version catalog and convention plugins.
 
-## Estructura
+## Structure
 
-| Módulo | Contenido |
+| Module | Contents |
 |---|---|
-| `app` | Actividad, barra inferior y conexión entre pantallas |
-| `build-logic` | Convention plugins de Gradle |
-| `core:model` | Modelos y formato de cifras y fechas, sin dependencias de Android |
-| `core:database` · `core:data` | Room, DataStore, repositorios y contenido de demostración |
-| `core:player` | Pager de vídeo, reproductores reutilizables y cuadrícula de perfil |
-| `core:navigation` | Destinos y una pila de navegación por pestaña |
-| `core:designsystem` | Tema y componentes comunes |
-| `core:testing` | Repositorios falsos y utilidades de test |
-| `feature:*` | Una pantalla o flujo por módulo. No dependen entre sí |
+| `app` | Activity, bottom bar and wiring between screens |
+| `build-logic` | Gradle convention plugins |
+| `core:model` | Models and number/date formatting, with no Android dependencies |
+| `core:database` · `core:data` | Room, DataStore, repositories and demo content |
+| `core:player` | Video pager, reusable players and profile grid |
+| `core:navigation` | Destinations and one navigation stack per tab |
+| `core:designsystem` | Theme and shared components |
+| `core:testing` | Fake repositories and test utilities |
+| `feature:*` | One screen or flow per module. They do not depend on each other |
 
-Cada pantalla sigue un flujo unidireccional: el repositorio expone `Flow`, el `ViewModel` lo convierte en un `StateFlow` de estado y la interfaz devuelve eventos.
+Each screen follows a unidirectional flow: the repository exposes a `Flow`, the `ViewModel` turns it into a `StateFlow` of UI state, and the UI sends events back.
 
-El reproductor reparte tres instancias de ExoPlayer entre la página visible y sus vecinas (`SlotPool`), de modo que avanzar un vídeo solo carga uno nuevo.
+The player shares three ExoPlayer instances between the visible page and its neighbours (`SlotPool`), so moving forward one video only loads one new one.
 
-## Compilar
+## Build
 
-Hace falta JDK 17 o superior y el SDK 37 de Android. La app funciona desde Android 8 (API 26).
+Requires JDK 17 or later and Android SDK 37. The app runs on Android 8 (API 26) and above.
 
 ```bash
 ./gradlew :app:installDebug
@@ -47,11 +47,11 @@ Hace falta JDK 17 o superior y el SDK 37 de Android. La app funciona desde Andro
 ## Tests
 
 ```bash
-./gradlew testDebugUnitTest :core:model:test   # unitarios
-./gradlew connectedDebugAndroidTest            # base de datos y recorridos completos, con emulador
+./gradlew testDebugUnitTest :core:model:test   # unit tests
+./gradlew connectedDebugAndroidTest            # database and end-to-end tests, requires an emulator
 ./gradlew :app:lintDebug
 ```
 
-## Ramas
+## Branches
 
-El proyecto usa GitFlow: `main` contiene las versiones publicadas, `develop` la integración, y el trabajo se hace en ramas `feature/*` y `release/*`.
+The project uses GitFlow: `main` holds the released versions, `develop` is the integration branch, and work happens in `feature/*` and `release/*` branches.
